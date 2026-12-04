@@ -22,7 +22,7 @@ jobs:
         uses: rlespinasse/github-slug-action@v4.4.1
       - name: Checkout
         id: checkout
-        uses: actions/checkout@master
+        uses: actions/checkout@v7
         with:
           submodules: false
           # Setting true above seems to lead to submodule updation problems.
@@ -36,11 +36,11 @@ jobs:
       - name: Get changed files
         id: changed-files
         if: ${{ github.event_name != 'workflow_dispatch' }}
-        uses: tj-actions/changed-files@v46
+        uses: tj-actions/changed-files@v47
       - name: Setup Hugo
         id: setup_hugo
         if: ${{ steps.changed-files.conclusion == 'skipped' || steps.changed-files.outputs.any_modified == 'true'}}
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.170.1"
           # extended: true
@@ -57,7 +57,7 @@ jobs:
       - name: Deploy
         id: deploy
         if: ${{ github.event_name != 'pull_request' && steps.hugo_build.conclusion == 'success'}}
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build_github
@@ -65,7 +65,7 @@ jobs:
           force_orphan: true # git history growth - even on non-src branches - makes cloning slow.
       - name: Trigger indexing
         if: ${{ steps.deploy.conclusion == 'success'}}
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
