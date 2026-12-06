@@ -3,5 +3,23 @@
 title: Parts
 contents:
   - url: recdir://
+  - title: Sub-sites & Tools
+    contents:
+      - title: Indic Dictionaries (indic-dict)
+        url: https://indic-dict.github.io/
+      - title: LLM Eval (OCR & Proofreading)
+        url: /llm-eval/
+      - title: Sanskrit Diff (diff_san)
+        url: /diff_san/
+      - title: doc_curation Docs
+        url: /doc_curation/
+      - title: audio_curation Docs
+        url: /audio_curation/
+      - title: video_curation Docs
+        url: /video_curation/
+      - title: sanskrit_data Docs
+        url: /sanskrit_data/
+      - title: Documentation Theme (legacy)
+        url: /sanskrit-documentation-theme/
   - title: <i class="fas fa-hand-holding-heart"></i>Donate
     url: https://vishvAsa.github.io/interests/dharma-via-vishvas/
