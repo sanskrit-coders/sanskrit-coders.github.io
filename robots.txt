@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://sanskrit-coders.github.io/sitemap.xml
+Sitemap: https://sanskrit-coders.github.io/llm-eval/sitemap.xml
